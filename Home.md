@@ -1,30 +1,48 @@
-Gophish has a Email Reporting feature, however there is no user side reporting client. 
+# GoEmailReporter
 
-I wrote this Python script as an options for admins who can report on behalf of the user. Flow usecase as below:
+Gophish (https://getgophish.com) has an Email Reporting feature that allows users to report phishing emails sent by a GoPhish campaign which is then populated as part of the GoPhish campaign report. This is an important metric in understanding and rewarding good user behaviour, however there is no user side reporting client currently available from GoPhish. 
+
+An Alternative to this is Users forward the suspicious email to an admin email box. The admin verifies and then updates the Email Reported metric on behalf of the user. Currently this is a manual process, requiring the admin to login to gophish -> retrieve the RID from the campaign, craft an HTTP Report request with the rid and then navigate to that url.
+
+I wrote this **Python script** as an option for admins who can report on behalf of the user. Flow usecase as below:
 
 1. User detects suspicious message and FORWARDs to admin email.
 1. Admin verifies success. Copies the Users email address.
 1. Runs the Python script to report to gophish that user has reported message.
 
-**Disclaimer**: I'm still a newbie to python and programming in general. Most of this was compiled in an intense day of reading the api documentation, googling and persistence. It may lack things like input validation, failure cases. My original idea was to get it working. Improving it would be the next step.
+> **Disclaimer**: I'm still a newbie to python and programming in general. Most of this was compiled in an intense day of reading the api documentation, googling and persistence. It may lack things like input validation, failure cases. My original idea was to get it working. Improving it would be the next step.
+
+> **Edit**: Uploaded a newer version, which is more secure. Does input validation, exit and securely imports the api from a config.py file.
 
 The script runs in the below fashion:
 
 1. Pulls a list of all available campaigns and displays them in the campaign id.
-1. Asks the admin for the campaign name to pull the RID. (Could have gone campaign ID way too)
-1. Admin enters campaign ID.
-1. Script uses the entered Campaign ID to pull JSON data via the RESTAPI
+1. **Asks** the admin for the campaign name to pull the RID. (Could have gone campaign ID way too)
+1. Admin enters campaign name.
+1. Script uses the entered Campaign name to compare campaign ID and pulls JSON data via the RESTAPI
 1. The Results section is parsed to a dictionary with UserEmail : RID format.
-1. Asks the admin for the Users email address for whom Email Reporting has to be done.
+1. **Asks** the admin for the Users email address for whom Email Reporting has to be done.
 1. Admin enters the email address.
 1. Script pulls the RID against the email address and stores in a variable.
-1. Asks the admin whether they want to Report - Y or N
+1. **Asks** the admin whether they want to Report - Y or N
 1. If Y, Constructs the report URL with the RID fetched earlier and makes request. If N, exits.
 
-If you need to use it in your environment, modify the below variables:
-* api_key = YOUR API KEY HERE
-* host = Gophish admin url
-* url = gophish admin url
-* campaignurl = The Campaigns URL #All my Campaigns have the same URL. If yours has a different one, it could be retrieved via the api or user supplied input.
+**Failure conditions:**
+* Campaign name should be any character, minimum of 1. Else script exits with "Please enter a correct campaign name."
+* If campaign name is entered, but not a valid campaign in GoPhish, exits with Key Error.
+* Email address should be a valid email address in abc@xyz.jkl format. Else script exits with "Please enter correct email address."
+* If email is in a proper format, but not a valid email in the GoPhish campaign, exits with Key Error.
+* If answered no or anything else at the Y or N prompt, exits with "Canceled on User input."
+
+> **Demo**: (Older version of the script)
 
 ![GoPhish Report](https://user-images.githubusercontent.com/40175903/67007513-34887780-f105-11e9-8ac0-910e63cffc21.gif)
+
+If you need to use it in your environment, modify the below variables:
+* In the config.py file: api_key = YOUR API KEY HERE
+* gohost = Gophish admin url
+* campaignurl = The Campaigns URL #All my Campaigns have the same URL. If yours has a different one, it could be retrieved via the api or user supplied input.
+
+Future:
+* Allow import email addresses from a text file.
+* Read email from a pop inbox and report automatically
