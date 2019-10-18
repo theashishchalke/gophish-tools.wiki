@@ -49,8 +49,12 @@ The script runs in the below fashion: [Updated]
 
 > **Demo**: txt Upload
 
+![txtupload](https://user-images.githubusercontent.com/40175903/67082244-60b00100-f1b6-11e9-8931-363d7a6527f8.gif)
+
+
 > **Demo**: csv Upload
 
+![csvupload](https://user-images.githubusercontent.com/40175903/67082250-63aaf180-f1b6-11e9-86cb-7165275669fa.gif)
 
 If you need to use it in your environment:
 * Install Python. Coded on Python 3.7.4
