@@ -19,7 +19,7 @@ I wrote this **Python script** as an option for admins who can report on behalf 
 
 > **Edit-2**: Uploaded a more newer version, which allows upload from file either csv or txt to push multiple requests simultaneously. 
 
-> Edit-3: GoEmailReporter can now read your IMAP mail boxes and report users automatically when the script is run. This has been tested on iRedmail and GoDaddy mail accounts offering IMAP. I was not able to run this on Gmail due to Google blocking requests. :(
+> **Edit-3**: GoEmailReporter can now read your IMAP mail boxes and report users automatically when the script is run. This has been tested on iRedmail and GoDaddy mail accounts offering IMAP. I was not able to run this on Gmail due to Google blocking requests. :(
 
 The script runs in the below fashion: [Updated]
 
@@ -45,7 +45,7 @@ The script runs in the below fashion: [Updated]
 > 1. Imports mailbox user, password and hostname from config.py file and makes an imap connection.
 > 1. Searches for mails in the inbox which are **UNREAD/UNSEEN** and match the **Subject** specified by the admin.
 > 1. If mails are matched, extracts email addresses in the **from** field to a list, removes duplicates and constructs an http Report query by getting the RID from the dictionary and makes the request to the url.
-> 1. Marks the message as **READ/SEEN** so not to report the same ID again from the forwarded emails.
+> 1. Marks the message as **READ/SEEN** so as not to report the same ID again from the forwarded emails.
 
 **Failure conditions:**
 * Campaign name should be any character, minimum of 1. Else script exits with "Please enter a correct campaign name."
