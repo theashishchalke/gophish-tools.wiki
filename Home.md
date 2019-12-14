@@ -6,6 +6,8 @@ An Alternative to this is Users forward the suspicious email to an admin email b
 
 I wrote this **Python script** as an option for admins who can report on behalf of the user. Flow usecase as below:
 
+> **EDIT**: Also uploaded a Jupyter Notebook. All config items set as input for running in the notebook.
+
 1. User detects suspicious message and FORWARDs to admin email.
 1. Admin can now:
 > * a - Verify email and copy email address to report manually.
